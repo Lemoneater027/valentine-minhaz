@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Secret for Mary ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:italic,wght@700&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --deep-red: #800020;
+            --midnight: #0b0e14;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--midnight);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Main Full Background Photo */
+        .main-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            
+            background-image: url('background2.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Surrounding Photos (The 7 Photos) */
+        .surround-photos {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-pic {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 4px solid white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            pointer-events: auto;
+            transition: transform 0.3s ease;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .floating-pic:hover {
+            transform: scale(1.2) rotate(0deg) !important;
+            z-index: 100;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+            50% { transform: translateY(-15px) rotate(calc(var(--rot) + 5deg)); }
+        }
+
+        /* Positions for the 7 photos around the center */
+        .pic1 { top: 10%; left: 15%; --rot: -10deg; animation-delay: 0s; }
+        .pic2 { top: 15%; right: 15%; --rot: 8deg; animation-delay: 1s; }
+        .pic3 { bottom: 10%; left: 15%; --rot: -5deg; animation-delay: 2s; }
+        .pic4 { bottom: 5%; right: 15%; --rot: 12deg; animation-delay: 3s; }
+        .pic5 { top: 40%; left: 5%; --rot: -15deg; animation-delay: 4s; }
+        .pic6 { top: 45%; right: 5%; --rot: 10deg; animation-delay: 5s; }
+        .pic7 { top: 5%; left: 50%; transform: translateX(-50%); --rot: 2deg; animation-delay: 0.5s; }
+        .pic8 { bottom: 5%; left: 50%; transform: translateX(-50%); --rot: -8deg; animation-delay: 6s; }
+
+        /* Starry Overlay */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Envelope Logic */
+        .envelope-wrapper {
+            position: relative;
+            z-index: 10;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope {
+            position: relative;
+            width: 370px;
+            height: 270px;
+            background: #f3e5ab;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 135px solid #ecd891;
+            border-left: 185px solid transparent;
+            border-right: 185px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s 0.3s ease;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            width: 0; height: 0;
+            border-top: 135px solid transparent;
+            border-right: 185px solid #e2cf84;
+            border-bottom: 135px solid #e2cf84;
+            border-left: 185px solid #ecd891;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 350px;
+            height: 250px;
+            background: white;
+            z-index: 1;
+            transition: all 0.5s ease;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            background: var(--deep-red);
+            border-radius: 50%;
+            z-index: 4;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.8rem;
+            transition: all 0.5s ease;
+        }
+
+        .opened .envelope::before { transform: rotateX(180deg); z-index: 0; }
+        .opened .wax-seal { opacity: 0; transform: translateX(-50%) scale(0); }
+        .opened .letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 550px;
+            z-index: 5;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            border-radius: 12px;
+        }
+
+        .letter-content {
+            opacity: 0;
+            transition: opacity 0.3s 0.6s;
+            pointer-events: none;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opened .letter-content { opacity: 1; pointer-events: auto; }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .serif { font-family: 'Playfair Display', serif; }
+
+        #noBtn { transition: all 0.2s ease; z-index: 100; }
+
+        #celebration {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        #play-btn {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ff69b4;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+            .envelope::before {
+                border-top: 95px;
+                border-left: 140px;
+                border-right: 140px;
+            }
+            .envelope::after {
+                border-top: 85px;
+                border-right: 140px;
+                border-bottom: 85px;
+                border-left: 140px;
+            }
+            .letter {
+                width: 260px;
+                height: 170px;
+            }
+            .floating-pic {
+                width: 100px;
+                height: 100px;
+            }
+            .opened .letter {
+                width: 90vw;
+                height: 70vh;
+            }
+            .pic7 {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body onclick="playOnFirstClick()">
+
+    <!-- Main Background -->
+    <div class="main-background"></div>
+
+    <!-- Surround Photos (The 7 Photos) -->
+    <div class="surround-photos">
+        
+        <img src="image1.jpeg" class="floating-pic pic1">
+        <img src="image2.jpeg" class="floating-pic pic2">
+        <img src="image3.jpeg" class="floating-pic pic3">
+        <img src="image4.jpeg" class="floating-pic pic4">
+        <img src="image9.jpeg" class="floating-pic pic5">
+        <img src="image6.jpeg" class="floating-pic pic6">
+        <img src="image7.jpeg" class="floating-pic pic7">
+        <img src="image8.jpeg" class="floating-pic pic8">
+    </div>
+
+    <div class="stars" id="star-field"></div>
+
+    <button id="play-btn" title="Play Song">🎵 Play Song</button>
+
+    <button id="music-toggle" onclick="toggleMusic(event)" title="Toggle Music">🔇</button>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="The_American_Dawn_-_Her_(mp3.pm).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="envelope-wrapper" id="envelope-container" onclick="openEnvelope(event)">
+        <div class="wax-seal">❤️</div>
+        <div class="letter">
+            <div class="letter-content">
+                <div class="mb-2">
+                    <img src="image5.jpeg" class="w-35 h-35 rounded shadow-sm border-4 border-white">
+                </div>
+                <h3 class="serif text-[10px] text-gray-400 italic mb-1 tracking-widest uppercase">My Dearest</h3>
+                <h2 class="cursive text-xl text-pink-600 mb-6 px-2">Mary, will you be my Valentine?</h2>
+                
+                <div class="flex justify-center gap-4 relative w-full h-10" id="btn-area">
+                    <button id="yesBtn" class="bg-pink-600 text-white px-6 py-1 rounded-full text-xs font-bold shadow-lg hover:bg-pink-700 transition-all">Sure 🫶</button>
+                    <button id="noBtn" class="bg-black text-white px-6 py-1 rounded-full text-xs font-bold">No</button>
+                </div>
+            </div>
+        </div>
+        <div class="envelope"></div>
+    </div>
+
+    <div id="celebration">
+        <h1 class="text-white text-6xl cursive mb-8 z-10 text-center">I honestly didn’t think you’d say yes, and I’m so glad you did </h1>
+        <h2 class="text-white text-2xl cursive mb-8 z-10 text-center">I'm sooooo happppyyyy💕</h2>
+        <div class="max-w-md px-4 z-10">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2ZkbHpwNXZ6amZkY2s5amV4ZGR4ZmZ4amZkY2s5amV4ZGR4ZmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZEMmY3Q9Zw/26vUxJ9rqfwuIEkTu/giphy.gif" 
+                 alt="Celebration" class="rounded-3xl border-8 border-white shadow-2xl">
+        </div>
+        <button onclick="location.reload()" class="mt-8 text-pink-400 underline cursor-pointer z-10">Look at photos again</button>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('music-toggle');
+        const playBtn = document.getElementById('play-btn');
+        let isMusicPlaying = true;
+        let musicStarted = true;
+
+        musicToggle.innerText = '🎵';
+
+        playBtn.addEventListener('click', () => {
+            bgMusic.play();
+            isMusicPlaying = true;
+            musicToggle.innerText = '🎵';
+            musicStarted = true;
+        });
+
+        function playOnFirstClick() {
+            if (!musicStarted) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggle.innerText = '🎵';
+                    musicStarted = true;
+                }).catch(e => console.log("Waiting for interaction..."));
+            }
+        }
+
+        const starField = document.getElementById('star-field');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            starField.appendChild(star);
+        }
+
+        function openEnvelope(event) {
+            event.stopPropagation();
+            document.getElementById('envelope-container').classList.add('opened');
+        }
+
+        function toggleMusic(event) {
+            event.stopPropagation();
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.innerText = '🔇';
+            } else {
+                bgMusic.play();
+                musicToggle.innerText = '🎵';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+
+        const moveButton = (e) => {
+            e.stopPropagation(); 
+            const padding = 60;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        };
+
+        noBtn.addEventListener('mousemove', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(e); });
+
+        yesBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            celebration.style.display = 'flex';
+            startFireworks();
+        });
+
+        function startFireworks() {
+            setInterval(() => {
+                const fw = document.createElement('div');
+                fw.style.position = 'absolute';
+                fw.style.width = '5px'; fw.style.height = '5px';
+                fw.style.borderRadius = '50%';
+                fw.style.left = Math.random() * 100 + 'vw';
+                fw.style.top = Math.random() * 100 + 'vh';
+                fw.style.backgroundColor = ['#ff4081', '#ffc107', '#00bcd4', '#ffffff'][Math.floor(Math.random() * 4)];
+                fw.style.boxShadow = '0 0 20px ' + fw.style.backgroundColor;
+                fw.animate([ { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(20)', opacity: 0 } ], { duration: 1000, iterations: 1 });
+                celebration.appendChild(fw);
+                setTimeout(() => fw.remove(), 1000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
